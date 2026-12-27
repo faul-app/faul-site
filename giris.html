@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-O+c2KZOFR/l+ObeEMHo8bee4OG7Z2xQ9I9msvID9Azs='; base-uri 'none'; form-action 'none'">
+<title>Faul</title>
+<link rel="icon" type="image/png" href="faul-ikon.png">
+<style>
+body{margin:0;background:#F2F4F7;color:#111827;font:16px/1.6 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:48px 16px;text-align:center}
+h1{margin:0 0 8px;font-size:40px;line-height:1.2}
+p{margin:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Faul</h1>
+<p id="durum" role="status">Uygulamadan tekrar dene</p>
+</main>
+<script>
+// Sunucu, yol ve sağlayıcı burada sabittir; adresten yalnız tek kullanımlık giriş özeti alınır.
+var SUNUCU = 'https://ppyzaelwagwzckzlznkb.supabase.co/auth/v1/authorize?provider=google';
+var UYGULAMA = 'faul://giris';
+var gelen = new URLSearchParams(location.search);
+var donus = gelen.getAll('redirect_to');
+var ozet = gelen.getAll('code_challenge');
+if (donus.length === 1 && donus[0] === UYGULAMA && ozet.length === 1 && /^[A-Za-z0-9_-]{43}$/.test(ozet[0])) {
+  document.getElementById('durum').textContent = 'Google açılıyor';
+  location.replace(SUNUCU + '&redirect_to=' + encodeURIComponent(UYGULAMA) + '&code_challenge=' + ozet[0] + '&code_challenge_method=s256');
+}
+</script>
+</body>
+</html>
