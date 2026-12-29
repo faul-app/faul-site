@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["S7RPHX873B.com.elmasappstudio.faul"],
+        "components": [{ "/": "/p/*" }]
+      }
+    ]
+  }
+}

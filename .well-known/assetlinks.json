@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.elmasappstudio.faul",
+      "sha256_cert_fingerprints": [
+        "85:B5:B0:28:A0:FD:A2:F3:28:93:1D:8C:47:73:58:21:93:9D:03:56:0F:EC:64:84:0B:C8:9B:88:D0:C8:F8:3B",
+        "96:75:89:B7:DA:39:A2:10:56:0A:1B:26:60:80:2A:23:0F:D3:28:65:A7:12:9D:65:70:1F:EC:F7:9E:4E:97:87",
+        "22:D5:2B:84:CC:3B:36:65:64:C2:2E:0A:79:74:34:7B:CC:5E:D5:68:90:15:B4:92:31:08:A5:19:2B:51:15:9E",
+        "8B:07:2D:A8:D6:D4:5D:F8:20:84:C6:AC:7F:58:6F:63:AE:5A:A9:CA:3B:CD:7F:81:F4:63:90:34:23:8A:D9:6A"
+      ]
+    }
+  }
+]
