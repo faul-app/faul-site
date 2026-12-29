@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-YRLYeQ75QZh2c+D8TM7jMHRTZvr4RI9nEu5CEEyQe9c='; base-uri 'none'; form-action 'none'">
+<title>Faul: paylaşılan pozisyon</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Faul">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Faul: Karar Senin">
+<meta property="og:description" content="Maçlardaki tartışmalı pozisyonlara Faul uygulamasında oy ver.">
+<meta property="og:image" content="https://faul.elmasappstudio.com/faul-ikon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../faul-ikon.png">
+<style>
+/* Renkler app/src/theme ve tur 8 madde 3.1 (koyu) ile aynı. */
+:root{--bg:#F2F4F7;--card:#FFFFFF;--line:#D9DCE1;--ink:#111827;--muted:#69707E;--red:#D82525;--fill:#DC2626;--onfill:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--bg:#0A0A0C;--card:#1D1E23;--line:#303138;--ink:#F2F4F7;--muted:#A3A7B3;--red:#F87171}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:420px;margin:0 auto;padding:32px 16px;text-align:center}
+img{display:block;margin:0 auto 12px;border-radius:22%}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 16px}
+h1{margin:0 0 8px;font-size:22px;line-height:1.3}
+p{margin:0;color:var(--muted)}
+[hidden],#ac[hidden]+.not{display:none!important}
+.btn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;min-height:50px;margin-top:12px;padding:4px 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-weight:600;text-decoration:none}
+.ana{background:var(--fill);border-color:var(--fill);color:var(--onfill);font-weight:700;margin-top:20px}
+.not{font-size:14px;margin-top:20px}
+footer{margin-top:16px;font-size:14px}
+footer a{display:inline-block;padding:12px 8px;color:var(--red)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<img src="../faul-ikon.png" width="72" height="72" alt="Faul uygulama ikonu">
+<section aria-live="polite">
+<h1 id="baslik">Paylaşılan pozisyon</h1>
+<p id="aciklama"></p>
+<noscript><p>Bu bağlantıyı açmak için tarayıcında JavaScript açık olmalı.</p></noscript>
+<a class="btn ana" id="ac" hidden>Uygulamada aç</a>
+<p class="not">Açılmıyorsa uygulama telefonunda yüklü değildir.</p>
+<a class="btn" id="apple">App Store<span class="durum">: Yakında</span></a>
+<a class="btn" id="google">Google Play<span class="durum">: Yakında</span></a>
+</section>
+<footer><a href="../">Faul</a><a href="../gizlilik.html">Gizlilik Politikası</a></footer>
+</main>
+<script>
+// Mağazalar yayına girince (13 Ocak 2027) true yap, sonra script-src özetini yenile (release-test/pozisyon-sayfasi.mjs yeni özeti yazar).
+var MAGAZA_ACIK = false;
+var KIMLIK = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+var gelen = new URLSearchParams(location.search);
+var mac = gelen.getAll('m');
+var poz = gelen.getAll('p');
+function el(id) { return document.getElementById(id); }
+if (mac.length === 1 && poz.length === 1 && KIMLIK.test(mac[0]) && KIMLIK.test(poz[0])) {
+  el('aciklama').textContent = 'Pozisyonu Faul uygulamasında gör ve oyunu ver.';
+  el('ac').href = 'faul://mac/' + mac[0] + '?poz=' + poz[0];
+  el('ac').hidden = false;
+} else {
+  el('baslik').textContent = 'Bu bağlantı geçersiz';
+  el('aciklama').textContent = 'Bağlantı eksik ya da bozuk. Paylaşan kişiden yeniden istemeyi dene.';
+}
+if (MAGAZA_ACIK) {
+  el('apple').href = 'https://apps.apple.com/tr/app/id6847793859';
+  el('google').href = 'https://play.google.com/store/apps/details?id=com.elmasappstudio.faul';
+  document.querySelectorAll('.durum').forEach(function (d) { d.hidden = true; });
+}
+</script>
+</body>
+</html>
